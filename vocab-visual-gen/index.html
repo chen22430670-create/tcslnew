@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意表徵圖／影片生成器｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">基礎必備 #03</span>
+        <h1 class="text-2xl font-bold mt-2">生詞示意表徵圖／影片生成器</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-slate-900 border-b pb-2">1. 設定生詞視覺表徵元素</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">目標生詞／短語</label>
+          <input id="word" type="text" value="手忙腳亂" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">詞彙類型</label>
+          <select id="wordType" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="具體名詞（強調特徵辨識）">具體名詞（強調特徵辨識）</option>
+            <option value="動作／狀態動詞（強調動態過程）" selected>動作／狀態動詞（強調動態過程）</option>
+            <option value="抽象概念／成語（強調情境隱喻）">抽象概念／成語（強調情境隱喻）</option>
+            <option value="文化專有詞（強調文化場域）">文化專有詞（強調文化場域）</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">視覺畫風選擇</label>
+        <select id="artStyle" class="w-full border rounded-lg px-3 py-2 text-sm">
+          <option value="clean flat vector educational illustration, bright warm colors, white background">現代扁平教育插畫（乾淨明亮、適合投影片）</option>
+          <option value="warm Japanese hand-drawn watercolor illustration style, soft lighting">溫暖日系手繪水彩風（適合故事與文化課）</option>
+          <option value="cute 3D isometric clay render, soft studio lighting">可愛 3D 立體模型風（適合初級與兒童）</option>
+          <option value="realistic candid photography, natural daylight, shallow depth of field">真實生活情境攝影（適合高階實用會話）</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">情境畫面補充描述（中文或英文皆可）</label>
+        <textarea id="sceneDesc" rows="3" class="w-full border rounded-lg px-3 py-2 text-sm">A young office worker at a messy desk trying to answer a ringing phone while spilling coffee and dropping papers, expressive panicked face.</textarea>
+      </div>
+      <button onclick="generateVisual()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 rounded-lg transition">
+        即時生成示意圖與影片分鏡指令
+      </button>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+      <div>
+        <h2 class="font-bold text-lg text-slate-900 border-b pb-2 mb-3">2. 即時生成教學示意圖預覽</h2>
+        <div class="relative bg-slate-100 rounded-lg overflow-hidden border border-slate-200 aspect-video flex items-center justify-center">
+          <img id="previewImg" alt="生詞示意圖預覽" class="w-full h-full object-cover hidden" />
+          <p id="imgStatus" class="text-sm text-slate-500 px-4 text-center">點擊左側按鈕即可線上生成教學配圖（生成後可右鍵另存圖片）</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label class="text-sm font-bold text-slate-800">AI 繪圖提示詞（英文 Prompt）</label>
+          <button onclick="copyText('imgPrompt')" class="text-xs text-teal-700 hover:underline font-semibold">複製</button>
+        </div>
+        <textarea id="imgPrompt" rows="2" readonly class="w-full bg-slate-50 border rounded-lg p-2.5 text-xs font-mono text-slate-700"></textarea>
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label class="text-sm font-bold text-slate-800">情境短片（5～10秒）動態分鏡腳本（供 Runway / Kling）</label>
+          <button onclick="copyText('videoPrompt')" class="text-xs text-teal-700 hover:underline font-semibold">複製</button>
+        </div>
+        <textarea id="videoPrompt" rows="4" readonly class="w-full bg-slate-50 border rounded-lg p-2.5 text-xs leading-relaxed text-slate-700"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
+    華語文教學智能備課系統｜生詞示意表徵圖／影片生成器
+  </footer>
+
+  <script>
+    function generateVisual() {
+      const word = document.getElementById('word').value.trim();
+      const style = document.getElementById('artStyle').value;
+      const scene = document.getElementById('sceneDesc').value.trim();
+
+      const fullImgPrompt = `${scene}, ${style}, clear visual storytelling for language learning, no text, no watermarks, high clarity`;
+      document.getElementById('imgPrompt').value = fullImgPrompt;
+
+      const videoScript = `【教學目標生詞】：${word}
+【鏡頭 1（0-3秒｜建立情境）】：Medium shot. ${scene} Camera holds steady so students can identify the setting.
+【鏡頭 2（3-7秒｜核心動作放大）】：Slight zoom in on the character's facial expression and hand gestures to clearly demonstrate the meaning of "${word}".
+【鏡頭 3（7-10秒｜定格收尾）】：Smooth slow-motion ending frame, leaving visual space at the top for the teacher to overlay the Chinese characters "${word}".`;
+      document.getElementById('videoPrompt').value = videoScript;
+
+      const img = document.getElementById('previewImg');
+      const status = document.getElementById('imgStatus');
+      img.classList.add('hidden');
+      status.classList.remove('hidden');
+      status.textContent = '正在為您繪製教學示意圖，請稍候約 5～10 秒...';
+
+      const seed = Math.floor(Math.random() * 100000);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullImgPrompt)}?width=800&height=450&seed=${seed}&nologo=true`;
+      img.onload = () => {
+        status.classList.add('hidden');
+        img.classList.remove('hidden');
+      };
+      img.onerror = () => {
+        status.textContent = '圖片預覽服務暫時忙碌，您仍可直接複製下方 Prompt 至其他繪圖工具使用。';
+      };
+      img.src = url;
+    }
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      if (!el.value) return;
+      navigator.clipboard.writeText(el.value);
+      alert('已複製提示詞！');
+    }
+  </script>
+</body>
+</html>

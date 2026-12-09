@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞簡報製作提示詞生成器｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">基礎必備 #01</span>
+        <h1 class="text-2xl font-bold mt-2">生詞簡報製作提示詞生成器</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-slate-900 border-b pb-2">1. 輸入生詞與教學設定</h2>
+      <div>
+        <label class="block text-sm font-medium mb-1">單元主題</label>
+        <input id="topic" type="text" value="在餐廳點餐與飲食文化" class="w-full border rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">學習者程度（TBCL）</label>
+          <select id="level" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="第1級（基礎入門）">第1級（基礎入門）</option>
+            <option value="第2級（初級進階）" selected>第2級（初級進階）</option>
+            <option value="第3級（中級基礎）">第3級（中級基礎）</option>
+            <option value="第4級（中級進階）">第4級（中級進階）</option>
+            <option value="第5-7級（高階精熟）">第5-7級（高階精熟）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">目標簡報工具</label>
+          <select id="targetTool" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="Gamma.app（自動排版簡報）">Gamma.app（自動排版簡報）</option>
+            <option value="Canva 魔法設計 / ChatGPT 大綱">Canva 魔法設計 / ChatGPT 大綱</option>
+            <option value="PowerPoint Copilot">PowerPoint Copilot</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">輔助語言／註解需求</label>
+        <input id="langNote" type="text" value="繁體中文為主，附漢語拼音與簡明英文釋義" class="w-full border rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">本課生詞列表（每行一詞，格式：生詞｜拼音｜詞性｜釋義）</label>
+        <textarea id="vocabList" rows="6" class="w-full border rounded-lg px-3 py-2 text-sm font-mono">點菜｜diǎn cài｜離合詞｜to order food
+招牌菜｜zhāopái cài｜名詞｜signature dish
+清淡｜qīngdàn｜狀態動詞｜light / not greasy
+結帳｜jiézhàng｜離合詞｜to pay the bill</textarea>
+      </div>
+      <button onclick="generatePrompt()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 rounded-lg transition">
+        生成結構化簡報提示詞
+      </button>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h2 class="font-bold text-lg text-slate-900">2. 生成結果（可直接貼上 AI 工具）</h2>
+        <button onclick="copyResult()" id="copyBtn" class="text-xs bg-amber-500 hover:bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-lg">
+          複製提示詞
+        </button>
+      </div>
+      <textarea id="output" rows="16" readonly class="w-full flex-grow bg-slate-50 border rounded-lg p-3 text-sm leading-relaxed text-slate-700" placeholder="點擊左側按鈕生成提示詞..."></textarea>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
+    華語文教學智能備課系統｜生詞簡報製作提示詞生成器
+  </footer>
+
+  <script>
+    function generatePrompt() {
+      const topic = document.getElementById('topic').value.trim();
+      const level = document.getElementById('level').value;
+      const targetTool = document.getElementById('targetTool').value;
+      const langNote = document.getElementById('langNote').value.trim();
+      const vocabLines = document.getElementById('vocabList').value.trim().split('\n').filter(Boolean);
+
+      const formattedVocab = vocabLines.map((line, i) => `${i + 1}. ${line}`).join('\n');
+
+      const prompt = `你是一位資深的對外華語（TCSL）教材設計師。請為我設計一份適用於「${targetTool}」的課堂生詞教學簡報大綱與每頁詳細內容。
+
+【課程基本資訊】
+- 單元主題：${topic}
+- 學習者程度：臺灣華語文能力基準（TBCL）${level}
+- 語言標示規範：${langNote}
+
+【目標生詞清單】
+${formattedVocab}
+
+【簡報頁面架構要求】
+1. 第 1 頁（封面與暖身）：設計吸睛標題與 2 個貼近學習者生活經驗的課前暖身提問。
+2. 逐詞教學頁（每個生詞獨立 1 頁）：
+   - 頂部顯眼標示：漢字、漢語拼音、詞性。
+   - 視覺畫面建議：提供具體、易懂的插畫或實景照片描述（方便配圖）。
+   - 核心搭配詞（Collocations）：列出 2～3 個最常與該生詞連用的短語。
+   - 情境例句：提供 2 句符合「${level}」詞彙難度的自然對話例句（避免出現超綱生詞）。
+   - 師生互動提問：設計 1 個讓學生能立刻用該生詞回答的口語小問題。
+3. 總結與綜合練習頁（最後 2 頁）：
+   - 設計 1 頁「情境選詞填空」小測驗。
+   - 設計 1 頁「角色扮演交際任務」提示卡，引導學生整合運用本課所有生詞。
+
+請以清晰的 Markdown 分頁格式輸出，每頁內容精簡扼要、適合課堂投影閱讀。`;
+
+      document.getElementById('output').value = prompt;
+    }
+
+    function copyResult() {
+      const out = document.getElementById('output');
+      if (!out.value) return;
+      navigator.clipboard.writeText(out.value);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '已複製！';
+      setTimeout(() => btn.textContent = '複製提示詞', 1500);
+    }
+    window.onload = generatePrompt;
+  </script>
+</body>
+</html>

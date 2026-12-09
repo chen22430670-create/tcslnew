@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information Gap 資訊差工作單生成器｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .print-break { page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow no-print">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">基礎必備 #05</span>
+        <h1 class="text-2xl font-bold mt-2">Information Gap（資訊差）工作單生成器</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full space-y-6">
+    <!-- 編輯區 -->
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 no-print">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+        <h2 class="font-bold text-lg text-slate-900">1. 編輯完整資訊總表（系統將自動互補挖空）</h2>
+        <div class="flex gap-2">
+          <button onclick="addRow()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border">+ 新增一列</button>
+          <button onclick="addCol()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border">+ 新增一欄</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">任務主題標題</label>
+          <input id="taskTitle" type="text" value="週末社團活動時間與地點調查表" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">建議學生提問句型提示</label>
+          <input id="promptSentence" type="text" value="請問【人物】星期幾有活動？在哪裡？做什麼？" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table id="masterTable" class="w-full border-collapse border border-slate-300 text-sm">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="border border-slate-300 p-2"><input value="人物姓名" class="w-full bg-transparent font-bold text-center" /></th>
+              <th class="border border-slate-300 p-2"><input value="星期幾" class="w-full bg-transparent font-bold text-center" /></th>
+              <th class="border border-slate-300 p-2"><input value="活動內容" class="w-full bg-transparent font-bold text-center" /></th>
+              <th class="border border-slate-300 p-2"><input value="活動地點" class="w-full bg-transparent font-bold text-center" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-300 p-2"><input value="林小美" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="星期六上午" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="學書法" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="活動中心 201 室" class="w-full text-center" /></td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 p-2"><input value="陳大明" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="星期六下午" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="打籃球" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="體育館" class="w-full text-center" /></td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 p-2"><input value="王安娜" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="星期日上午" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="練習唱歌" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2"><input value="音樂教室" class="w-full text-center" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="generateWorksheets()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg transition">
+          自動生成 Student A / B 互補工作單
+        </button>
+        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-lg transition">
+          列印／存為 PDF
+        </button>
+        <button onclick="exportWord()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg transition">
+          下載 Word 檔（.doc）
+        </button>
+      </div>
+    </section>
+
+    <!-- 生成工作單展示區 -->
+    <section id="worksheetsArea" class="grid grid-cols-1 md:grid-cols-2 gap-6"></section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center no-print">
+    華語文教學智能備課系統｜Information Gap 資訊差工作單生成器
+  </footer>
+
+  <script>
+    function addRow() {
+      const tbody = document.querySelector('#masterTable tbody');
+      const cols = document.querySelectorAll('#masterTable thead th').length;
+      const tr = document.createElement('tr');
+      for (let i = 0; i < cols; i++) {
+        tr.innerHTML += `<td class="border border-slate-300 p-2"><input value="" placeholder="輸入內容" class="w-full text-center" /></td>`;
+      }
+      tbody.appendChild(tr);
+    }
+
+    function addCol() {
+      const theadTr = document.querySelector('#masterTable thead tr');
+      theadTr.innerHTML += `<th class="border border-slate-300 p-2"><input value="新欄位" class="w-full bg-transparent font-bold text-center" /></th>`;
+      document.querySelectorAll('#masterTable tbody tr').forEach(tr => {
+        tr.innerHTML += `<td class="border border-slate-300 p-2"><input value="" placeholder="輸入內容" class="w-full text-center" /></td>`;
+      });
+    }
+
+    function generateWorksheets() {
+      const title = document.getElementById('taskTitle').value.trim();
+      const hint = document.getElementById('promptSentence').value.trim();
+      const headers = Array.from(document.querySelectorAll('#masterTable thead input')).map(i => i.value.trim());
+      const rows = Array.from(document.querySelectorAll('#masterTable tbody tr')).map(tr =>
+        Array.from(tr.querySelectorAll('input')).map(i => i.value.trim())
+      );
+
+      let tableA = `<table class="w-full border-collapse border border-slate-400 text-sm"><thead><tr class="bg-teal-50">${headers.map(h => `<th class="border border-slate-400 p-2">${h}</th>`).join('')}</tr></thead><tbody>`;
+      let tableB = `<table class="w-full border-collapse border border-slate-400 text-sm"><thead><tr class="bg-amber-50">${headers.map(h => `<th class="border border-slate-400 p-2">${h}</th>`).join('')}</tr></thead><tbody>`;
+
+      rows.forEach((row, rIdx) => {
+        tableA += '<tr>';
+        tableB += '<tr>';
+        row.forEach((cell, cIdx) => {
+          if (cIdx === 0) {
+            tableA += `<td class="border border-slate-400 p-2 font-bold text-center">${cell}</td>`;
+            tableB += `<td class="border border-slate-400 p-2 font-bold text-center">${cell}</td>`;
+          } else {
+            const giveToA = (rIdx + cIdx) % 2 === 0;
+            if (giveToA) {
+              tableA += `<td class="border border-slate-400 p-2 text-center">${cell}</td>`;
+              tableB += `<td class="border border-slate-400 p-2 text-center text-slate-400">＿＿＿＿＿＿</td>`;
+            } else {
+              tableA += `<td class="border border-slate-400 p-2 text-center text-slate-400">＿＿＿＿＿＿</td>`;
+              tableB += `<td class="border border-slate-400 p-2 text-center">${cell}</td>`;
+            }
+          }
+        });
+        tableA += '</tr>';
+        tableB += '</tr>';
+      });
+      tableA += '</tbody></table>';
+      tableB += '</tbody></table>';
+
+      document.getElementById('worksheetsArea').innerHTML = `
+        <div class="bg-white p-6 rounded-xl border-2 border-teal-600 shadow-sm print-break">
+          <div class="flex justify-between items-center mb-2">
+            <span class="bg-teal-700 text-white text-xs font-bold px-2.5 py-1 rounded">Student A 學習單</span>
+            <span class="text-xs text-slate-500">請勿讓夥伴看到你的表格</span>
+          </div>
+          <h3 class="font-bold text-base mb-2">${title}</h3>
+          <p class="text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
+          ${tableA}
+        </div>
+        <div class="bg-white p-6 rounded-xl border-2 border-amber-500 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded">Student B 學習單</span>
+            <span class="text-xs text-slate-500">請勿讓夥伴看到你的表格</span>
+          </div>
+          <h3 class="font-bold text-base mb-2">${title}</h3>
+          <p class="text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
+          ${tableB}
+        </div>
+      `;
+    }
+
+    function exportWord() {
+      const content = document.getElementById('worksheetsArea').innerHTML;
+      if (!content) return;
+      const html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:24px;}td,th{border:1px solid #333;padding:8px;text-align:center;}</style></head><body>${content}</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Information_Gap_工作單.doc';
+      a.click();
+    }
+    window.onload = generateWorksheets;
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語法點簡報製作提示詞生成器｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">基礎必備 #02</span>
+        <h1 class="text-2xl font-bold mt-2">語法點簡報製作提示詞生成器</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-slate-900 border-b pb-2">1. 設定語法點參數</h2>
+      <div>
+        <label class="block text-sm font-medium mb-1">目標語法格式</label>
+        <input id="pattern" type="text" value="S + 把 + O + V + 結果補語／趨向補語" class="w-full border rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">教學對象程度</label>
+          <select id="level" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="初級（TBCL 第1-2級）" selected>初級（TBCL 第1-2級）</option>
+            <option value="中級（TBCL 第3-4級）">中級（TBCL 第3-4級）</option>
+            <option value="高級（TBCL 第5-7級）">高級（TBCL 第5-7級）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">導入教學法策略</label>
+          <select id="method" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="情境導入與歸納法（Inductive）" selected>情境導入與歸納法</option>
+            <option value="任務型交際教學法（TBLT）">任務型交際教學法</option>
+            <option value="漢外對比與偏誤預防法">漢外對比與偏誤預防法</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">語義功能與使用情境</label>
+        <textarea id="functionDesc" rows="2" class="w-full border rounded-lg px-3 py-2 text-sm">表達主語對特定受事者（賓語）進行處置，並產生明確的狀態改變或位置移動。</textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">學習者常見偏誤與語法限制</label>
+        <textarea id="errors" rows="3" class="w-full border rounded-lg px-3 py-2 text-sm">1. 動詞後漏掉補語（*我把書看 → 我把書看完了）
+2. 否定詞「沒／別」誤放在動詞前（*我把門沒關 → 我沒把門關上）
+3. 無處置義的動詞（如：喜歡、知道、有）不可用把字句</textarea>
+      </div>
+      <button onclick="generateGrammarPrompt()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 rounded-lg transition">
+        生成語法教學簡報提示詞
+      </button>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h2 class="font-bold text-lg text-slate-900">2. 生成結果（可直接貼上 AI 簡報工具）</h2>
+        <button onclick="copyResult()" id="copyBtn" class="text-xs bg-amber-500 hover:bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-lg">
+          複製提示詞
+        </button>
+      </div>
+      <textarea id="output" rows="16" readonly class="w-full flex-grow bg-slate-50 border rounded-lg p-3 text-sm leading-relaxed text-slate-700"></textarea>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
+    華語文教學智能備課系統｜語法點簡報製作提示詞生成器
+  </footer>
+
+  <script>
+    function generateGrammarPrompt() {
+      const pattern = document.getElementById('pattern').value.trim();
+      const level = document.getElementById('level').value;
+      const method = document.getElementById('method').value;
+      const functionDesc = document.getElementById('functionDesc').value.trim();
+      const errors = document.getElementById('errors').value.trim();
+
+      const prompt = `你是一位專業的華語教學法專家。請依據「${method}」為我規劃一份完整的語法教學簡報分頁大綱。
+
+【語法教學規格】
+- 目標句型格式：${pattern}
+- 學習者程度：${level}
+- 語義功能：${functionDesc}
+- 教學重難點與偏誤提醒：
+${errors}
+
+【簡報分頁結構設計（共 8 頁）】
+- 第 1 頁【情境導入】：設計一個貼近生活的小故事或對話情境（含配圖建議），自然引出 2～3 句目標語法，不直接講解規則。
+- 第 2 頁【結構歸納與公式】：將例句進行「顏色標記拆解」（主語、關鍵語法詞、賓語、補語分色），引導學生觀察並歸納出句型公式。
+- 第 3 頁【語義功能與使用條件】：用簡明圖表說明「什麼時候必須用／適合用這個句型」。
+- 第 4 頁【否定與疑問形式轉換】：展示肯定句如何轉換為否定句與疑問句，標註副詞位置。
+- 第 5 頁【偏誤診斷室（正誤對比）】：針對上述常見偏誤，設計 3 組「病句 vs 正確句」對比與簡短改錯挑戰。
+- 第 6 頁【機械性操練（替換練習）】：提供 4 組詞彙替換表，讓全班快速建立句型語感。
+- 第 7 頁【意義性操練（看圖完成句子）】：設計 3 個半開放式情境提示，讓學生填入合理結果。
+- 第 8 頁【交際性任務（資訊差／角色扮演）】：設計一個雙人互動任務，要求學生必須使用「${pattern}」才能完成溝通目標。
+
+請用繁體中文輸出，每頁標註【投影片文字】與【教師引導話術建議】。`;
+
+      document.getElementById('output').value = prompt;
+    }
+
+    function copyResult() {
+      const out = document.getElementById('output');
+      if (!out.value) return;
+      navigator.clipboard.writeText(out.value);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '已複製！';
+      setTimeout(() => btn.textContent = '複製提示詞', 1500);
+    }
+    window.onload = generateGrammarPrompt;
+  </script>
+</body>
+</html>

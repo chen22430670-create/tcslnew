@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>選文克漏字與閱讀測驗出題機｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">教學擴充 #07</span>
+        <h1 class="text-2xl font-bold mt-2">選文克漏字與閱讀測驗出題機</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-slate-900 border-b pb-2">1. 輸入短文與設定挖空詞彙</h2>
+      <div>
+        <label class="block text-sm font-medium mb-1">閱讀短文內容</label>
+        <textarea id="passage" rows="6" class="w-full border rounded-lg p-3 text-sm leading-relaxed">現代人生活節奏非常快，許多上班族為了節省時間，常常選擇外食。然而，外食雖然方便，卻容易攝取過多的油和鹽。因此，越來越多人開始在週末自己準備便當，不僅更健康，也能培養烹飪的樂趣。</textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">欲挖空的目標詞彙（請用頓號「、」或逗號分隔）</label>
+        <input id="targetWords" type="text" value="節奏、節省、然而、攝取、培養" class="w-full border rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div class="flex gap-3">
+        <button onclick="buildCloze(false)" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 rounded-lg transition">
+          生成學生測驗卷
+        </button>
+        <button onclick="buildCloze(true)" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-lg transition">
+          顯示教師解答卷
+        </button>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+      <div>
+        <div class="flex justify-between items-center border-b pb-2 mb-4">
+          <h2 id="sheetTitle" class="font-bold text-lg text-slate-900">2. 隨堂克漏字測驗卷</h2>
+          <button onclick="copySheet()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border">複製試卷文字</button>
+        </div>
+        <div id="wordBank" class="p-3 bg-teal-50 border border-teal-200 rounded-lg text-sm font-medium mb-4"></div>
+        <div id="clozeBody" class="p-4 bg-slate-50 border rounded-lg text-base leading-loose"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
+    華語文教學智能備課系統｜選文克漏字與閱讀測驗出題機
+  </footer>
+
+  <script>
+    function buildCloze(showAnswer) {
+      const passage = document.getElementById('passage').value.trim();
+      const rawWords = document.getElementById('targetWords').value.split(/[、,，\s]+/).map(w => w.trim()).filter(Boolean);
+      const uniqueWords = [...new Set(rawWords)].filter(w => passage.includes(w));
+
+      // 打亂選項庫順序
+      const shuffled = [...uniqueWords].sort(() => Math.random() - 0.5);
+      const labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+      const bankHtml = shuffled.map((w, i) => `<span class="inline-block mr-4">(${labels[i] || i + 1}) ${w}</span>`).join('');
+      document.getElementById('wordBank').innerHTML = `<strong>【選詞題庫】</strong><br/>${bankHtml || '未偵測到相符詞彙'}`;
+
+      let resultText = passage;
+      let qIndex = 1;
+      uniqueWords.forEach(word => {
+        const ansCode = labels[shuffled.indexOf(word)];
+        const replacement = showAnswer
+          ? `<span class="px-2 py-0.5 mx-1 rounded bg-amber-100 text-amber-900 font-bold underline">(${qIndex}) ${word} [${ansCode}]</span>`
+          : `<span class="px-3 py-0.5 mx-1 border-b-2 border-slate-800 font-bold text-teal-700">（ ${qIndex} ）</span>`;
+        resultText = resultText.replace(word, replacement);
+        qIndex++;
+      });
+
+      document.getElementById('sheetTitle').textContent = showAnswer ? '2. 教師解答卷（含答案對照）' : '2. 學生隨堂克漏字測驗卷';
+      document.getElementById('clozeBody').innerHTML = resultText;
+    }
+
+    function copySheet() {
+      const bank = document.getElementById('wordBank').innerText;
+      const body = document.getElementById('clozeBody').innerText;
+      navigator.clipboard.writeText(`${bank}\n\n${body}`);
+      alert('已複製測驗卷內容！');
+    }
+    window.onload = () => buildCloze(false);
+  </script>
+</body>
+</html>

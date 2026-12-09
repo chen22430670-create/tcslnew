@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任務型／溝通式教案大綱生成器｜華語文智能備課系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">教學擴充 #08</span>
+        <h1 class="text-2xl font-bold mt-2">任務型／溝通式教案大綱生成器</h1>
+      </div>
+      <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回備課系統首頁</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full space-y-6">
+    <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+      <h2 class="font-bold text-lg text-slate-900 border-b pb-2">1. 設定課程基本參數</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">單元主題</label>
+          <input id="unitName" type="text" value="問路與搭乘大眾運輸" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">教學法模式</label>
+          <select id="pedagogy" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="TBLT" selected>任務型教學法（TBLT：任務前→任務環→語言焦點）</option>
+            <option value="PPP">溝通式教學法（CLT/PPP：呈現→練習→產出）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">總授課時間（分鐘）</label>
+          <input id="duration" type="number" value="50" min="30" max="180" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">核心交際任務目標（Can-Do Statement）</label>
+          <input id="taskGoal" type="text" value="學生能看懂捷運路線圖，並向路人詢問轉乘方式與所需時間。" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">重點語言項目（生詞與語法）</label>
+          <input id="langItems" type="text" value="生詞：轉車、出口、往、大約；語法：從 A 到 B 怎麼走？" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="generateLessonPlan()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg transition">
+          自動生成教案流程表
+        </button>
+        <button onclick="downloadPlanDoc()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg transition">
+          匯出 Word 教案檔（.doc）
+        </button>
+      </div>
+    </section>
+
+    <section id="planOutput" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm"></section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
+    華語文教學智能備課系統｜任務型／溝通式教案大綱生成器
+  </footer>
+
+  <script>
+    function generateLessonPlan() {
+      const unit = document.getElementById('unitName').value.trim();
+      const mode = document.getElementById('pedagogy').value;
+      const mins = parseInt(document.getElementById('duration').value, 10) || 50;
+      const goal = document.getElementById('taskGoal').value.trim();
+      const items = document.getElementById('langItems').value.trim();
+
+      const t1 = Math.round(mins * 0.2);
+      const t2 = Math.round(mins * 0.45);
+      const t3 = mins - t1 - t2;
+
+      const stages = mode === 'TBLT' ? [
+        {
+          name: `一、任務前階段（Pre-task）`,
+          time: `${t1} 分鐘`,
+          teacher: `1. 導入「${unit}」真實情境圖片或短片，激活學生背景知識。<br/>2. 介紹本課關鍵生詞與功能句型（${items}）。<br/>3. 示範任務流程並分組（2人一組）。`,
+          student: `觀察情境圖、跟讀核心表達，並確認分組任務規則。`
+        },
+        {
+          name: `二、任務環階段（Task Cycle：任務→計畫→報告）`,
+          time: `${t2} 分鐘`,
+          teacher: `1. 發下「資訊差任務卡」，巡視各組溝通過程，僅在學生求助時提供鷹架支援。<br/>2. 引導各組整理溝通結果，準備向全班口頭報告。`,
+          student: `1. 運用目標語言完成「${goal}」。<br/>2. 小組彙整路線資訊並輪流上台報告結果。`
+        },
+        {
+          name: `三、語言焦點與評量（Language Focus）`,
+          time: `${t3} 分鐘`,
+          teacher: `1. 針對任務過程中觀察到的普遍語法或發音偏誤進行歸納與正音。<br/>2. 設計快速鞏固練習並布置課後延伸任務。`,
+          student: `修正偏誤句型、完成隨堂檢核並記錄課後任務。`
+        }
+      ] : [
+        {
+          name: `一、情境呈現（Presentation）`,
+          time: `${t1} 分鐘`,
+          teacher: `透過生活對話導入「${unit}」，利用視覺圖卡講解「${items}」的語義與結構。`,
+          student: `理解情境脈絡，掌握生詞發音與基本句型規則。`
+        },
+        {
+          name: `二、控制與半控制練習（Practice）`,
+          time: `${t2} 分鐘`,
+          teacher: `帶領全班進行替換練習、問答接龍與情境配對，確保語言形式準確度。`,
+          student: `依序完成個人、兩兩對練，熟練目標句型轉換。`
+        },
+        {
+          name: `三、自由溝通產出（Production）`,
+          time: `${t3} 分鐘`,
+          teacher: `設定真實角色扮演任務，檢核學生是否達成「${goal}」。`,
+          student: `不看課本進行情境模擬對話，靈活運用所學完成任務。`
+        }
+      ];
+
+      document.getElementById('planOutput').innerHTML = `
+        <h2 class="text-xl font-bold text-slate-900 mb-4">【教案大綱】${unit}（總計 ${mins} 分鐘）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-sm bg-slate-50 p-4 rounded-lg border">
+          <div><strong>教學法架構：</strong>${mode === 'TBLT' ? '任務型語言教學（TBLT）' : '溝通式教學法（CLT / PPP）'}</div>
+          <div><strong>語言焦點：</strong>${items}</div>
+          <div class="md:col-span-2"><strong>核心交際目標：</strong>${goal}</div>
+        </div>
+        <table class="w-full border-collapse border border-slate-300 text-sm">
+          <thead>
+            <tr class="bg-teal-50">
+              <th class="border border-slate-300 p-2.5 w-1/4">教學階段</th>
+              <th class="border border-slate-300 p-2.5 w-20">時間</th>
+              <th class="border border-slate-300 p-2.5">教師引導活動</th>
+              <th class="border border-slate-300 p-2.5 w-1/4">學生活動與評量</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stages.map(s => `
+              <tr>
+                <td class="border border-slate-300 p-3 font-bold text-teal-900">${s.name}</td>
+                <td class="border border-slate-300 p-3 text-center font-mono">${s.time}</td>
+                <td class="border border-slate-300 p-3 leading-relaxed">${s.teacher}</td>
+                <td class="border border-slate-300 p-3 leading-relaxed">${s.student}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function downloadPlanDoc() {
+      const content = document.getElementById('planOutput').innerHTML;
+      const html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%;}td,th{border:1px solid #333;padding:8px;vertical-align:top;}</style></head><body>${content}</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '華語教學教案大綱.doc';
+      a.click();
+    }
+    window.onload = generateLessonPlan;
+  </script>
+</body>
+</html>

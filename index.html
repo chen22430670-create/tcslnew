@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華語文教學智能備課系統｜整合工具入口</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- 頂部導覽與主視覺 -->
+  <header class="bg-gradient-to-r from-teal-700 to-emerald-800 text-white py-12 px-6 shadow-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="inline-block bg-teal-900/50 text-teal-100 text-xs font-semibold px-3 py-1 rounded-full mb-3 tracking-wider">
+        TCSL DIGITAL LESSON PREP HUB
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        華語文教學智能備課系統
+      </h1>
+      <p class="text-teal-100 max-w-2xl text-sm md:text-base leading-relaxed">
+        整合課堂簡報生成、視覺表徵設計、TBCL 詞彙等級比對與資訊差（Information Gap）工作單製作的一站式教學備課入口。
+      </p>
+    </div>
+  </header>
+
+  <!-- 分類篩選列 -->
+  <main class="max-w-6xl mx-auto px-6 py-8 flex-grow w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 border-b border-slate-200 pb-4">
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterTools('all')" class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium bg-teal-700 text-white shadow-sm">
+          全部工具 (9)
+        </button>
+        <button onclick="filterTools('core')" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          基礎必備 5 項（課堂教學）
+        </button>
+        <button onclick="filterTools('extra')" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          互動與評量擴充 (4)
+        </button>
+      </div>
+      <div class="text-xs text-slate-500 flex items-center gap-3">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> GitHub HTML 工具</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Streamlit Python 應用</span>
+      </div>
+    </div>
+
+    <!-- 工具卡片網格 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tools-grid">
+
+      <!-- 工具 1 -->
+      <a href="./vocab-ppt-prompt/index.html" target="_blank" data-category="core" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">基礎必備 #01</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">生詞簡報製作提示詞生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            輸入生詞、詞性、拼音與教學等級，一鍵產出結構化簡報大綱與 AI 提示詞，快速生成生詞教學投影片。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 2 -->
+      <a href="./grammar-ppt-prompt/index.html" target="_blank" data-category="core" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">基礎必備 #02</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">語法點簡報製作提示詞生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            依據句型結構、語義功能與學習者偏誤重點，自動組裝「情境導入→結構拆解→操練」簡報生成指令。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 3 -->
+      <a href="./vocab-visual-gen/index.html" target="_blank" data-category="core" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">基礎必備 #03</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">生詞示意表徵圖／影片生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            將具體或抽象詞彙轉化為高辨識度視覺畫面指令，即時產出教學示意圖與情境短片分鏡提示詞。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 4 -->
+      <a href="/tbcl-checker/index.html" target="_blank" data-category="core" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">基礎必備 #04</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Streamlit</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">教材比對資料庫／國教院等級比對</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            輸入課文自動比對臺灣華語文能力基準（TBCL）詞彙分級，並提供國教院官方查詢系統直達連結。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 5 -->
+      <a href="/info-gap-gen/index.html" target="_blank" data-category="core" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">基礎必備 #05</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Streamlit</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">Information Gap 資訊差工作單生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            輸入完整情境表格，自動隨機互補挖空為 Student A / Student B 雙學習單，支援一鍵下載 Word 檔。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 6 (擴充) -->
+      <a href="./phonetics-trainer/index.html" target="_blank" data-category="extra" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">擴充工具 #06</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">華語正音與聲調對比練習器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            針對易混淆聲韻母與四聲組合提供最小對立體（Minimal Pairs）語音示範與課堂聽辨練習工具。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 7 (擴充) -->
+      <a href="./cloze-generator/index.html" target="_blank" data-category="extra" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">擴充工具 #07</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Streamlit</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">選文克漏字與閱讀測驗出題機</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            匯入閱讀短文與目標生詞表，自動生成詞彙選填題組與教師解答卷，快速產出隨堂評量。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 8 (擴充) -->
+      <a href="./lesson-plan-builder/index.html" target="_blank" data-category="extra" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">擴充工具 #08</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">任務型／溝通式教案大綱生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            輸入教學對象、課時與核心交際任務，自動產出包含教學目標、活動流程與時間分配的教案草稿。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 工具 9 (擴充) -->
+      <a href="./vocab-game-maker/index.html" target="_blank" data-category="extra" class="tool-card card-hover bg-white rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">擴充工具 #09</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">HTML</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-2">課堂生詞互動遊戲快速生成器</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            輸入本課生詞與釋義，即時轉換為適合投影互動的「翻牌配對」與「隨機抽籤」複習小遊戲。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-100 text-teal-700 text-sm font-semibold flex items-center justify-between">
+          <span>開啟應用程式</span>
+          <span>→</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- 頁尾（無任何個人識別資訊） -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>華語文教學智能備課系統｜Teaching Chinese as a Second Language Prep Portal</p>
+      <p>Hosted on GitHub Pages & Streamlit Community Cloud</p>
+    </div>
+  </footer>
+
+  <!-- 分類切換腳本 -->
+  <script>
+    function filterTools(category) {
+      const cards = document.querySelectorAll('.tool-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-teal-700', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      });
+      event.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      event.target.classList.add('bg-teal-700', 'text-white', 'shadow-sm');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
