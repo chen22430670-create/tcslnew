@@ -29,8 +29,8 @@
       <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
         <h2 class="font-bold text-lg text-slate-900">1. 編輯完整資訊總表（系統將自動互補挖空）</h2>
         <div class="flex gap-2">
-          <button onclick="addRow()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border">+ 新增一列</button>
-          <button onclick="addCol()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border">+ 新增一欄</button>
+          <button type="button" onclick="addRow()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border font-medium transition">+ 新增一列</button>
+          <button type="button" onclick="addCol()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded border font-medium transition">+ 新增一欄</button>
         </div>
       </div>
 
@@ -49,10 +49,28 @@
         <table id="masterTable" class="w-full border-collapse border border-slate-300 text-sm">
           <thead>
             <tr class="bg-slate-100">
-              <th class="border border-slate-300 p-2"><input value="人物姓名" class="w-full bg-transparent font-bold text-center" /></th>
-              <th class="border border-slate-300 p-2"><input value="星期幾" class="w-full bg-transparent font-bold text-center" /></th>
-              <th class="border border-slate-300 p-2"><input value="活動內容" class="w-full bg-transparent font-bold text-center" /></th>
-              <th class="border border-slate-300 p-2"><input value="活動地點" class="w-full bg-transparent font-bold text-center" /></th>
+              <th class="border border-slate-300 p-2 align-bottom">
+                <input value="人物姓名" class="w-full bg-transparent font-bold text-center" />
+              </th>
+              <th class="border border-slate-300 p-2 align-bottom">
+                <div class="flex justify-end mb-1">
+                  <button type="button" onclick="deleteCol(this)" title="刪除此欄" class="text-[11px] text-rose-600 hover:bg-rose-100 px-1.5 py-0.5 rounded transition">✕ 刪欄</button>
+                </div>
+                <input value="星期幾" class="w-full bg-transparent font-bold text-center" />
+              </th>
+              <th class="border border-slate-300 p-2 align-bottom">
+                <div class="flex justify-end mb-1">
+                  <button type="button" onclick="deleteCol(this)" title="刪除此欄" class="text-[11px] text-rose-600 hover:bg-rose-100 px-1.5 py-0.5 rounded transition">✕ 刪欄</button>
+                </div>
+                <input value="活動內容" class="w-full bg-transparent font-bold text-center" />
+              </th>
+              <th class="border border-slate-300 p-2 align-bottom">
+                <div class="flex justify-end mb-1">
+                  <button type="button" onclick="deleteCol(this)" title="刪除此欄" class="text-[11px] text-rose-600 hover:bg-rose-100 px-1.5 py-0.5 rounded transition">✕ 刪欄</button>
+                </div>
+                <input value="活動地點" class="w-full bg-transparent font-bold text-center" />
+              </th>
+              <th class="border border-slate-300 p-2 w-16 text-center text-xs text-slate-500 font-normal">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -61,31 +79,40 @@
               <td class="border border-slate-300 p-2"><input value="星期六上午" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="學書法" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="活動中心 201 室" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2 text-center">
+                <button type="button" onclick="deleteRow(this)" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded transition">刪除</button>
+              </td>
             </tr>
             <tr>
               <td class="border border-slate-300 p-2"><input value="陳大明" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="星期六下午" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="打籃球" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="體育館" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2 text-center">
+                <button type="button" onclick="deleteRow(this)" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded transition">刪除</button>
+              </td>
             </tr>
             <tr>
               <td class="border border-slate-300 p-2"><input value="王安娜" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="星期日上午" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="練習唱歌" class="w-full text-center" /></td>
               <td class="border border-slate-300 p-2"><input value="音樂教室" class="w-full text-center" /></td>
+              <td class="border border-slate-300 p-2 text-center">
+                <button type="button" onclick="deleteRow(this)" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded transition">刪除</button>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <button onclick="generateWorksheets()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg transition">
+        <button type="button" onclick="generateWorksheets()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg transition">
           自動生成 Student A / B 互補工作單
         </button>
-        <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-lg transition">
+        <button type="button" onclick="window.print()" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-4 py-2.5 rounded-lg transition">
           列印／存為 PDF
         </button>
-        <button onclick="exportWord()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg transition">
+        <button type="button" onclick="exportWord()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg transition">
           下載 Word 檔（.doc）
         </button>
       </div>
@@ -102,19 +129,70 @@
   <script>
     function addRow() {
       const tbody = document.querySelector('#masterTable tbody');
-      const cols = document.querySelectorAll('#masterTable thead th').length;
+      const dataColsCount = document.querySelectorAll('#masterTable thead th').length - 1;
       const tr = document.createElement('tr');
-      for (let i = 0; i < cols; i++) {
-        tr.innerHTML += `<td class="border border-slate-300 p-2"><input value="" placeholder="輸入內容" class="w-full text-center" /></td>`;
+
+      for (let i = 0; i < dataColsCount; i++) {
+        const td = document.createElement('td');
+        td.className = 'border border-slate-300 p-2';
+        td.innerHTML = `<input value="" placeholder="輸入內容" class="w-full text-center" />`;
+        tr.appendChild(td);
       }
+
+      const actionTd = document.createElement('td');
+      actionTd.className = 'border border-slate-300 p-2 text-center';
+      actionTd.innerHTML = `<button type="button" onclick="deleteRow(this)" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded transition">刪除</button>`;
+      tr.appendChild(actionTd);
+
       tbody.appendChild(tr);
+    }
+
+    function deleteRow(btn) {
+      const tbody = document.querySelector('#masterTable tbody');
+      if (tbody.rows.length <= 1) {
+        alert('至少需要保留 1 列資料！');
+        return;
+      }
+      btn.closest('tr').remove();
     }
 
     function addCol() {
       const theadTr = document.querySelector('#masterTable thead tr');
-      theadTr.innerHTML += `<th class="border border-slate-300 p-2"><input value="新欄位" class="w-full bg-transparent font-bold text-center" /></th>`;
+      const actionTh = theadTr.lastElementChild;
+
+      const th = document.createElement('th');
+      th.className = 'border border-slate-300 p-2 align-bottom';
+      th.innerHTML = `
+        <div class="flex justify-end mb-1">
+          <button type="button" onclick="deleteCol(this)" title="刪除此欄" class="text-[11px] text-rose-600 hover:bg-rose-100 px-1.5 py-0.5 rounded transition">✕ 刪欄</button>
+        </div>
+        <input value="新欄位" class="w-full bg-transparent font-bold text-center" />
+      `;
+      theadTr.insertBefore(th, actionTh);
+
       document.querySelectorAll('#masterTable tbody tr').forEach(tr => {
-        tr.innerHTML += `<td class="border border-slate-300 p-2"><input value="" placeholder="輸入內容" class="w-full text-center" /></td>`;
+        const actionTd = tr.lastElementChild;
+        const td = document.createElement('td');
+        td.className = 'border border-slate-300 p-2';
+        td.innerHTML = `<input value="" placeholder="輸入內容" class="w-full text-center" />`;
+        tr.insertBefore(td, actionTd);
+      });
+    }
+
+    function deleteCol(btn) {
+      const theadTr = document.querySelector('#masterTable thead tr');
+      if (theadTr.children.length - 1 <= 2) {
+        alert('資訊差表格至少需要保留 2 個資料欄位！');
+        return;
+      }
+      const th = btn.closest('th');
+      const colIndex = Array.from(theadTr.children).indexOf(th);
+      th.remove();
+
+      document.querySelectorAll('#masterTable tbody tr').forEach(tr => {
+        if (tr.children[colIndex]) {
+          tr.children[colIndex].remove();
+        }
       });
     }
 
@@ -154,22 +232,22 @@
       tableB += '</tbody></table>';
 
       document.getElementById('worksheetsArea').innerHTML = `
-        <div class="bg-white p-6 rounded-xl border-2 border-teal-600 shadow-sm print-break">
+        <div class="worksheet-card bg-white p-6 rounded-xl border-2 border-teal-600 shadow-sm print-break">
           <div class="flex justify-between items-center mb-2">
-            <span class="bg-teal-700 text-white text-xs font-bold px-2.5 py-1 rounded">Student A 學習單</span>
+            <span class="badge bg-teal-700 text-white text-xs font-bold px-2.5 py-1 rounded">Student A 學習單</span>
             <span class="text-xs text-slate-500">請勿讓夥伴看到你的表格</span>
           </div>
           <h3 class="font-bold text-base mb-2">${title}</h3>
-          <p class="text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
+          <p class="hint text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
           ${tableA}
         </div>
-        <div class="bg-white p-6 rounded-xl border-2 border-amber-500 shadow-sm">
+        <div class="worksheet-card bg-white p-6 rounded-xl border-2 border-amber-500 shadow-sm">
           <div class="flex justify-between items-center mb-2">
-            <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded">Student B 學習單</span>
+            <span class="badge bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded">Student B 學習單</span>
             <span class="text-xs text-slate-500">請勿讓夥伴看到你的表格</span>
           </div>
           <h3 class="font-bold text-base mb-2">${title}</h3>
-          <p class="text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
+          <p class="hint text-xs bg-slate-100 p-2 rounded mb-3">💡 <strong>參考問句：</strong>${hint}</p>
           ${tableB}
         </div>
       `;
@@ -177,15 +255,50 @@
 
     function exportWord() {
       const content = document.getElementById('worksheetsArea').innerHTML;
-      if (!content) return;
-      const html = `<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:24px;}td,th{border:1px solid #333;padding:8px;text-align:center;}</style></head><body>${content}</body></html>`;
-      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      if (!content) {
+        alert('請先生成工作單再進行匯出！');
+        return;
+      }
+
+      const title = document.getElementById('taskTitle').value.trim() || 'Information_Gap_工作單';
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns:v="urn:schemas-microsoft-com:vml"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <style>
+            body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
+            .worksheet-card { margin-bottom: 32px; }
+            .print-break { page-break-after: always; }
+            .badge { font-weight: bold; font-size: 14pt; }
+            .hint { background-color: #f1f5f9; padding: 8px; margin: 10px 0; }
+            table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+            td, th { border: 1px solid #333333; padding: 8px; text-align: center; }
+            th { background-color: #e2e8f0; }
+          </style>
+        </head>
+        <body>${content}</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Information_Gap_工作單.doc';
+      a.download = `${title}.doc`;
+      a.style.display = 'none';
+
+      document.body.appendChild(a);
       a.click();
+
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 100);
     }
+
     window.onload = generateWorksheets;
   </script>
 </body>
