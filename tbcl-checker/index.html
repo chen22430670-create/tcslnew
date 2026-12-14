@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>教材詞彙等級比對資料庫｜華語文智能備課系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-  <header class="bg-teal-700 text-white py-6 px-6 shadow">
+  <header class="bg-teal-700 text-white py-6 px-6 shadow no-print">
     <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
       <div>
         <span class="text-xs bg-teal-900/60 px-2.5 py-1 rounded-full">基礎必備 #04</span>
         <h1 class="text-2xl font-bold mt-2">教材詞彙等級比對資料庫（TBCL 基準）</h1>
       </div>
-      <div class="flex gap-2">
-        <a href="https://coct.naer.edu.tw/TBCL/" target="_blank" class="text-sm bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg transition">
+      <div class="flex flex-wrap gap-2">
+        <a href="https://coct.naer.edu.tw/TBCL/" target="_blank" rel="noopener noreferrer" class="text-sm bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg transition">
           前往國教院 TBCL 官方系統 ↗
         </a>
         <a href="../index.html" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition">← 返回首頁</a>
@@ -23,144 +28,21 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-6 py-8 flex-grow w-full space-y-6">
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 no-print">
       <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
         <h2 class="font-bold text-lg text-slate-900">輸入課文或閱讀文本進行詞彙分級檢測</h2>
-        <label class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer border">
-          匯入自訂 TBCL 詞表（CSV：詞彙,等級）
-          <input type="file" id="csvUpload" accept=".csv,.txt" class="hidden" onchange="loadCustomCSV(event)" />
-        </label>
-      </div>
-      <textarea id="inputText" rows="5" class="w-full border rounded-lg p-3 text-base leading-relaxed" placeholder="請貼上欲分析的華語課文...">週末的時候，我和朋友一起去台灣夜市吃小吃。那裡的環境雖然有點熱鬧，但是食物非常美味，價格也很合理。我們點了招牌菜，討論未來的學習計畫。</textarea>
-      <div class="flex items-center justify-between">
-        <span id="dictStatus" class="text-xs text-slate-500">目前載入：內建核心示範詞庫（支援上傳完整國教院詞表 CSV 擴充）</span>
-        <button onclick="analyzeText()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg transition">
-          開始比對詞彙等級
-        </button>
-      </div>
-    </div>
-
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-        <h2 class="font-bold text-lg text-slate-900">詞彙分級標註結果</h2>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800">第1級</span>
-          <span class="px-2 py-1 rounded bg-teal-100 text-teal-800">第2級</span>
-          <span class="px-2 py-1 rounded bg-sky-100 text-sky-800">第3級</span>
-          <span class="px-2 py-1 rounded bg-indigo-100 text-indigo-800">第4級</span>
-          <span class="px-2 py-1 rounded bg-purple-100 text-purple-800">第5-7級</span>
-          <span class="px-2 py-1 rounded bg-amber-100 text-amber-800 border border-amber-300">未收錄／需人工確認</span>
+        <div class="flex flex-wrap gap-2">
+          <label class="text-xs bg-teal-50 hover:bg-teal-100 text-teal-800 font-medium px-3 py-1.5 rounded-lg cursor-pointer border border-teal-200 transition">
+            📥 匯入自訂 TBCL 詞表（CSV：詞彙,等級）
+            <input type="file" id="csvUpload" accept=".csv,.txt" class="hidden" onchange="loadCustomCSV(event)" />
+          </label>
+          <button type="button" onclick="resetDict()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1.5 rounded-lg border transition">
+            恢復預設詞庫
+          </button>
         </div>
       </div>
-      <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs"></div>
-      <div id="annotatedResult" class="p-4 bg-slate-50 rounded-lg border leading-loose flex flex-wrap gap-2"></div>
-    </div>
-  </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center">
-    華語文教學智能備課系統｜教材詞彙等級比對資料庫
-  </footer>
+      <textarea id="inputText" rows="5" class="w-full border border-slate-300 rounded-lg p-3 text-base leading-relaxed focus:ring-2 focus:ring-teal-500 outline-none" placeholder="請貼上欲分析的華語課文...">週末的時候，我和朋友一起去台灣夜市吃小吃。那裡的環境雖然有點熱鬧，但是食物非常美味，價格也很合理。我們點了招牌菜，討論未來的學習計畫。</textarea>
 
-  <script>
-    // 內建 TBCL 示範詞彙資料庫（教師可透過上方按鈕匯入完整 CSV 擴充）
-    const tbclDict = {
-      "我": 1, "和": 1, "朋友": 1, "一起": 1, "去": 1, "台灣": 1, "吃": 1, "的": 1, "時候": 1,
-      "那裡": 1, "有": 1, "很": 1, "也": 1, "我們": 1, "點": 1, "了": 1, "學習": 1, "好": 1, "人": 1,
-      "週末": 2, "夜市": 2, "小吃": 2, "雖然": 2, "有點": 2, "熱鬧": 2, "但是": 2, "食物": 2, "非常": 2,
-      "討論": 2, "計畫": 2, "準備": 2, "練習": 2, "問題": 2, "文化": 2, "方便": 2, "決定": 2,
-      "環境": 3, "美味": 3, "價格": 3, "合理": 3, "未來": 3, "影響": 3, "經驗": 3, "選擇": 3, "傳統": 3,
-      "招牌菜": 4, "現象": 4, "觀念": 4, "分析": 4, "溝通": 4, "效率": 4, "特色": 4,
-      "結構": 5, "策略": 5, "潛力": 5, "詮釋": 6, "脈絡": 6, "蘊含": 7
-    };
-
-    const levelStyles = {
-      1: "bg-emerald-100 text-emerald-900 border-emerald-300",
-      2: "bg-teal-100 text-teal-900 border-teal-300",
-      3: "bg-sky-100 text-sky-900 border-sky-300",
-      4: "bg-indigo-100 text-indigo-900 border-indigo-300",
-      5: "bg-purple-100 text-purple-900 border-purple-300",
-      6: "bg-purple-100 text-purple-900 border-purple-300",
-      7: "bg-purple-100 text-purple-900 border-purple-300",
-      0: "bg-amber-50 text-amber-900 border-amber-300"
-    };
-
-    function loadCustomCSV(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const lines = e.target.result.split(/\r?\n/);
-        let count = 0;
-        lines.forEach(line => {
-          const parts = line.split(',');
-          if (parts.length >= 2) {
-            const word = parts[0].trim();
-            const lv = parseInt(parts[1].replace(/\D/g, ''), 10);
-            if (word && lv >= 1 && lv <= 7) {
-              tbclDict[word] = lv;
-              count++;
-            }
-          }
-        });
-        document.getElementById('dictStatus').textContent = `已成功匯入 ${count} 筆自訂詞彙資料！`;
-        analyzeText();
-      };
-      reader.readAsText(file, 'UTF-8');
-    }
-
-    function analyzeText() {
-      const text = document.getElementById('inputText').value.trim();
-      const tokens = [];
-      let i = 0;
-      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 0: 0 };
-
-      while (i < text.length) {
-        const ch = text[i];
-        if (/[\s，。、！？；：「」『』（）,.!?;:()"\n]/.test(ch)) {
-          tokens.push({ word: ch, level: -1 });
-          i++;
-          continue;
-        }
-        let matched = null;
-        for (let len = 4; len >= 1; len--) {
-          const sub = text.slice(i, i + len);
-          if (tbclDict[sub]) {
-            matched = { word: sub, level: tbclDict[sub] };
-            i += len;
-            break;
-          }
-        }
-        if (!matched) {
-          matched = { word: ch, level: 0 };
-          i++;
-        }
-        tokens.push(matched);
-        const statKey = matched.level >= 5 ? 5 : matched.level;
-        counts[statKey]++;
-      }
-
-      const container = document.getElementById('annotatedResult');
-      container.innerHTML = tokens.map(t => {
-        if (t.level === -1) return `<span class="text-slate-400 self-center">${t.word}</span>`;
-        const badgeLabel = t.level === 0 ? '未收錄' : `Lv.${t.level}`;
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-sm font-medium ${levelStyles[t.level]}">
-          <span>${t.word}</span>
-          <span class="text-[10px] opacity-75 font-mono">${badgeLabel}</span>
-        </span>`;
-      }).join('');
-
-      const labels = [
-        { key: 1, name: '第1級' }, { key: 2, name: '第2級' }, { key: 3, name: '第3級' },
-        { key: 4, name: '第4級' }, { key: 5, name: '第5-7級' }, { key: 0, name: '未收錄' }
-      ];
-      document.getElementById('statsBar').innerHTML = labels.map(l => `
-        <div class="bg-slate-50 border rounded-lg p-2">
-          <div class="text-slate-500">${l.name}</div>
-          <div class="text-base font-bold text-slate-800">${counts[l.key]} 詞</div>
-        </div>
-      `).join('');
-    }
-    window.onload = analyzeText;
-  </script>
-</body>
-</html>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="dictStatus" class="text-xs text-slate-500">目前載入：內建核心示範詞庫（支援上傳完整國教院詞表 CSV 擴充並自動記憶）
